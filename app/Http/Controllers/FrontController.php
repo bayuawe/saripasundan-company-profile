@@ -26,9 +26,9 @@ class FrontController extends Controller
             ->get();
 
         $testimonials = \App\Models\Testimonial::latest('time')->take(6)->get();
-        $settings = Setting::getSiteSettings();
+        $testimonials = \App\Models\Testimonial::latest('time')->take(6)->get();
 
-        return view('front.index', compact('featuredProducts', 'categories', 'testimonials', 'settings'));
+        return view('front.index', compact('featuredProducts', 'categories', 'testimonials'));
     }
 
     public function products(Request $request)
@@ -78,26 +78,24 @@ class FrontController extends Controller
 
         $products = $query->paginate(12)->withQueryString();
         $categories = Category::withCount('products')->get();
-        $settings = Setting::getSiteSettings();
+        $categories = Category::withCount('products')->get();
 
-        return view('front.products', compact('products', 'categories', 'settings'));
+        return view('front.products', compact('products', 'categories'));
     }
 
     public function about()
     {
         $categories = Category::all();
-        $settings = Setting::getSiteSettings();
         $testimonials = \App\Models\Testimonial::latest('time')->take(6)->get();
 
-        return view('front.about', compact('categories', 'settings', 'testimonials'));
+        return view('front.about', compact('categories', 'testimonials'));
     }
 
     public function contact()
     {
         $categories = Category::all();
-        $settings = Setting::getSiteSettings();
 
-        return view('front.contact', compact('categories', 'settings'));
+        return view('front.contact', compact('categories'));
     }
 
     public function productDetail($slug)
@@ -115,13 +113,9 @@ class FrontController extends Controller
             ->take(4)
             ->get();
 
-        $settings = Setting::getSiteSettings();
-        $settings->phone = preg_replace('/[^0-9]/', '', $settings->phone);
-        if (str_starts_with($settings->phone, '0')) {
-            $settings->phone = '62' . substr($settings->phone, 1);
-        }
 
-        return view('front.product-detail', compact('product', 'relatedProducts', 'categories', 'settings'));
+
+        return view('front.product-detail', compact('product', 'relatedProducts', 'categories'));
     }
 
     public function submitContact(Request $request)
@@ -146,18 +140,16 @@ class FrontController extends Controller
     {
         $categories = Category::all();
         $products = Product::where('is_active', true)->get();
-        $settings = Setting::getSiteSettings();
 
-        return view('front.sitemap', compact('categories', 'products', 'settings'));
+        return view('front.sitemap', compact('categories', 'products'));
     }
 
     public function sitemapXml()
     {
         $categories = Category::all();
         $products = Product::where('is_active', true)->get();
-        $settings = Setting::getSiteSettings();
 
-        return response()->view('front.sitemap-xml', compact('categories', 'products', 'settings'))
+        return response()->view('front.sitemap-xml', compact('categories', 'products'))
             ->header('Content-Type', 'application/xml');
     }
 }

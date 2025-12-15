@@ -5,40 +5,48 @@
     <main id="content">
         @include('components.hero')
 
+        @include('components.features')
+
+        @include('components.stats')
+
+        @include('components.company-background')
+
         @include('components.category')
 
         @include('components.featured-product')
+
+        @include('components.how-to-order')
 
         @include('components.testimonial')
 
         @include('components.faq')
 
+        @include('components.map')
+
         @include('components.cta')
-    </main>
-    <!-- ========== END MAIN CONTENT ========== -->
+        <!-- ========== END MAIN CONTENT ========== -->
 
 
+        <!-- JS Implementing Plugins -->
 
-    <!-- JS Implementing Plugins -->
+        <!-- JS PLUGINS -->
+        <!-- Required plugins -->
+        <script src="https://cdn.jsdelivr.net/npm/preline/dist/index.js"></script>
 
-    <!-- JS PLUGINS -->
-    <!-- Required plugins -->
-    <script src="https://cdn.jsdelivr.net/npm/preline/dist/index.js"></script>
+        <!-- JS THIRD PARTY PLUGINS -->
+        <!-- Google Analytics. Global site tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-B73TDMXKF5"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
 
-    <!-- JS THIRD PARTY PLUGINS -->
-    <!-- Google Analytics. Global site tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-B73TDMXKF5"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
+            function gtag() {
+                dataLayer.push(arguments);
+            }
 
-        function gtag() {
-            dataLayer.push(arguments);
-        }
+            gtag('js', new Date());
+            gtag('config', 'G-B73TDMXKF5');
+        </script>
+        </body>
 
-        gtag('js', new Date());
-        gtag('config', 'G-B73TDMXKF5');
-    </script>
-    </body>
-
-    </html>
+        </html>
 @endsection

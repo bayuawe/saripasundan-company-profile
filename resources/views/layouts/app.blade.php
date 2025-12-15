@@ -10,7 +10,7 @@
     @vite('resources/js/app.js')
 
     <!-- Favicon -->
-    <link rel="shortcut icon" href="{{ $settings->getFirstMediaUrl('site_favicon') }}" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ settings('site_favicon') }}" type="image/x-icon">
 
     <!-- Google Font Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,6 +21,7 @@
     <div class="max-w-7xl px-4 sm:px-6 lg:px-8 py-4 lg:py-6 mx-auto">
         @yield('content')
     </div>
+    @include('components.livechat')
     @include('components.footer')
 </body>
 

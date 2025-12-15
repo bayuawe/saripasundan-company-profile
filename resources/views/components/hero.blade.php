@@ -4,18 +4,17 @@
             "isAutoPlay": true,
             "interval": 5000,
             "dotsItemClasses": "hs-carousel-active:bg-white hs-carousel-active:border-white size-3 border border-gray-400 rounded-full cursor-pointer"
-        }'
-        class="relative rounded-2xl overflow-hidden">
+        }' class="relative rounded-2xl overflow-hidden">
 
         {{-- Container dengan rasio 16:9 --}}
-        <div class="relative w-full overflow-hidden" style="padding-top: 56.25%;">
+        <div class="relative w-full overflow-hidden h-[calc(100vw/2.67)] lg:h-[420px]">
             {{-- Carousel --}}
             <div class="hs-carousel absolute inset-0 w-full h-full">
                 <div class="hs-carousel-body flex transition-transform duration-700 ease-in-out h-full">
-                    @foreach ($settings->getMedia('hero_images') as $media)
+                    @foreach (settings('hero_images', []) as $imageUrl)
                         <div class="hs-carousel-slide flex-shrink-0 w-full h-full">
                             <div class="w-full h-full bg-cover bg-center bg-no-repeat rounded-2xl"
-                                style="background-image: url('{{ $media->getUrl() }}');">
+                                style="background-image: url('{{ $imageUrl }}');">
                             </div>
                         </div>
                     @endforeach
