@@ -22,6 +22,15 @@ class SiteSetting extends Model implements HasMedia
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection('image')
-            ->useDisk('public');
+            ->useDisk('public')
+            ->singleFile();
+    }
+
+    public function registerMediaConversions(?\Spatie\MediaLibrary\MediaCollections\Models\Media $media = null): void
+    {
+        $this
+            ->addMediaConversion('preview')
+            ->fit(\Spatie\Image\Enums\Fit::Contain, 300, 300)
+            ->nonQueued();
     }
 }

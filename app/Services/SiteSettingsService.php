@@ -38,9 +38,9 @@ class SiteSettingsService
 
             $mapped = [];
             foreach ($settings as $setting) {
-                // If type is image, returns the URL
                 if ($setting->type === 'image') {
-                    $mapped[$setting->key] = $setting->getFirstMediaUrl('image');
+                    $url = $setting->getFirstMediaUrl('image', 'preview');
+                    $mapped[$setting->key] = !empty($url) ? $url : $setting->getFirstMediaUrl('image');
                 } elseif ($setting->type === 'gallery') {
                     $mapped[$setting->key] = $setting->getMedia('image')->map(fn($media) => $media->getUrl());
                 } else {

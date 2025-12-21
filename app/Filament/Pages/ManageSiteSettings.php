@@ -74,10 +74,18 @@ class ManageSiteSettings extends Page implements HasForms
                                         SpatieMediaLibraryFileUpload::make('site_logo')
                                             ->label('Logo Situs')
                                             ->collection('image')
+                                            ->image()
+                                            ->imageResizeMode('contain')
+                                            ->imageResizeTargetWidth('1200')
+                                            ->imageResizeTargetHeight('1200')
                                             ->model($settings['site_logo'] ?? new SiteSetting),
                                         SpatieMediaLibraryFileUpload::make('site_favicon')
                                             ->label('Favicon')
                                             ->collection('image')
+                                            ->image()
+                                            ->imageResizeMode('contain')
+                                            ->imageResizeTargetWidth('1200')
+                                            ->imageResizeTargetHeight('1200')
                                             ->model($settings['site_favicon'] ?? new SiteSetting),
                                     ])->columns(2),
                                 Section::make('SEO')
@@ -94,6 +102,10 @@ class ManageSiteSettings extends Page implements HasForms
                                     ->label('Hero Images')
                                     ->collection('image')
                                     ->multiple()
+                                    ->image()
+                                    ->imageResizeMode('contain')
+                                    ->imageResizeTargetWidth('1200')
+                                    ->imageResizeTargetHeight('1200')
                                     ->model($settings['hero_images'] ?? new SiteSetting),
                             ]),
                         Tabs\Tab::make('About Section')
@@ -102,6 +114,10 @@ class ManageSiteSettings extends Page implements HasForms
                                 SpatieMediaLibraryFileUpload::make('about_image')
                                     ->label('About Image')
                                     ->collection('image')
+                                    ->image()
+                                    ->imageResizeMode('contain')
+                                    ->imageResizeTargetWidth('1200')
+                                    ->imageResizeTargetHeight('1200')
                                     ->model($settings['about_image'] ?? new SiteSetting),
                             ]),
                         Tabs\Tab::make('Kontak & Sosial Media')
@@ -114,6 +130,10 @@ class ManageSiteSettings extends Page implements HasForms
                                         SpatieMediaLibraryFileUpload::make('contact_image')
                                             ->label('Contact Image')
                                             ->collection('image')
+                                            ->image()
+                                            ->imageResizeMode('contain')
+                                            ->imageResizeTargetWidth('1200')
+                                            ->imageResizeTargetHeight('1200')
                                             ->model($settings['contact_image'] ?? new SiteSetting),
                                         \Filament\Forms\Components\RichEditor::make('wa_order_info')
                                             ->label('Info Pemesanan WA / Batasan')
@@ -145,7 +165,7 @@ class ManageSiteSettings extends Page implements HasForms
         }
 
         // Manually trigger saveRelationships for Spatie components
-        foreach ($this->form->getComponents(flatten: true) as $component) {
+        foreach ($this->form->getFlatComponents() as $component) {
             if ($component instanceof SpatieMediaLibraryFileUpload) {
                 $component->saveRelationships();
             }
